@@ -10,32 +10,29 @@ The assessment asks for a **public Git repository** with README and workflow dia
 - `env.example` (not `.env`)
 - Do **not** commit: `.env`, `node_modules/`, `test_questions_all.md`, or assessment answer keys beyond seeded demo keys documented in README
 
-## GitLab remote (this project)
+## GitHub remote (this project)
 
 ```text
-https://gitlab.com/arun.kumar311/c2-assessment.git
+https://github.com/arunkumar3-sketch/c2-project-mcp.git
 ```
 
-Initial commit is on branch **`main`**. Push from your machine (GitLab login or SSH key required):
+Branch **`main`**. Push from your machine:
 
 ```bash
 cd secure-knowledge-assistant
+git remote set-url origin https://github.com/arunkumar3-sketch/c2-project-mcp.git
 git push -u origin main
 ```
 
-**HTTPS with personal access token** (scope `write_repository`):
+**HTTPS with GitHub PAT** ([create token](https://github.com/settings/tokens) — scope **`repo`**):
 
-```bash
-git remote set-url origin https://gitlab.com/arun.kumar311/c2-assessment.git
-git push -u origin main
-# Username: arun.kumar311
-# Password: <your GitLab PAT>
-```
+- Username: `arunkumar3-sketch`
+- Password: paste the **PAT** (not your GitHub password)
 
 **SSH:**
 
 ```bash
-git remote set-url origin git@gitlab.com:arun.kumar311/c2-assessment.git
+git remote set-url origin git@github.com:arunkumar3-sketch/c2-project-mcp.git
 git push -u origin main
 ```
 
