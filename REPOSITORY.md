@@ -10,16 +10,34 @@ The assessment asks for a **public Git repository** with README and workflow dia
 - `env.example` (not `.env`)
 - Do **not** commit: `.env`, `node_modules/`, `test_questions_all.md`, or assessment answer keys beyond seeded demo keys documented in README
 
-## Create a public repo (GitHub example)
+## GitLab remote (this project)
+
+```text
+https://gitlab.com/arun.kumar311/c2-assessment.git
+```
+
+Initial commit is on branch **`main`**. Push from your machine (GitLab login or SSH key required):
 
 ```bash
 cd secure-knowledge-assistant
-git add .
-git commit -m "Secure Knowledge Assistant — C2 assessment submission"
-gh repo create secure-knowledge-assistant --public --source=. --remote=origin --push
+git push -u origin main
 ```
 
-Replace with your org/name as required by the assessment.
+**HTTPS with personal access token** (scope `write_repository`):
+
+```bash
+git remote set-url origin https://gitlab.com/arun.kumar311/c2-assessment.git
+git push -u origin main
+# Username: arun.kumar311
+# Password: <your GitLab PAT>
+```
+
+**SSH:**
+
+```bash
+git remote set-url origin git@gitlab.com:arun.kumar311/c2-assessment.git
+git push -u origin main
+```
 
 ## Regenerate diagram PNGs
 
