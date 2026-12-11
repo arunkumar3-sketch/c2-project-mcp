@@ -1,0 +1,22 @@
+flowchart TB
+  subgraph clients [Clients]
+    UI[Next.js UI]
+    Claude[Claude MCP]
+    REST[REST clients]
+  end
+  subgraph server [Node monorepo]
+    API[Express API]
+    MCP[MCP server]
+    Auth[Auth]
+    Agent[LangGraph agent]
+    Retrieve[Retrieval + ACL]
+    PGCONN[(PostgreSQL pgvector)]
+  end
+  UI --> API
+  REST --> API
+  Claude --> MCP
+  API --> Auth
+  MCP --> Auth
+  Auth --> Agent
+  Agent --> Retrieve
+  Retrieve --> PGCONN

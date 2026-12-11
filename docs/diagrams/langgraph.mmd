@@ -1,0 +1,9 @@
+flowchart TD
+  start([Question + teamContext]) --> retrieve[retrieve: team-scoped search]
+  retrieve --> validate{validate excerpts}
+  validate -->|sufficient| generate[generate: grounded answer + citations]
+  validate -->|insufficient, rewriteCount = 0| rewrite[rewrite query once]
+  validate -->|insufficient, rewriteCount = 1| refuse[refuse: REFUSAL_MESSAGE]
+  rewrite --> retrieve
+  generate --> done([JSON response])
+  refuse --> done

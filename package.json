@@ -1,0 +1,36 @@
+{
+  "name": "secure-knowledge-assistant",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run build:packages && npm run dev --workspace @ska/server",
+    "dev:web": "npm run dev --workspace @ska/web",
+    "dev:all": "concurrently -n server,web -c blue,green \"npm run dev --workspace @ska/server\" \"npm run dev --workspace @ska/web\"",
+    "lint": "npm run build:packages && npm run lint --workspaces --if-present",
+    "build": "npm run build:packages && npm run build --workspace @ska/server",
+    "db:up": "docker compose up -d postgres",
+    "db:migrate": "npm run migrate --workspace @ska/db",
+    "build:packages": "npm run build --workspace @ska/core --workspace @ska/db --workspace @ska/embeddings --workspace @ska/ingestion --workspace @ska/retrieval --workspace @ska/auth --workspace @ska/audit --workspace @ska/mcp-tools --workspace @ska/llm --workspace @ska/agent",
+    "mcp": "npm run build:packages && npm run mcp --workspace @ska/server",
+    "db:seed": "npm run build:packages && tsx scripts/seed-keys.ts",
+    "auth:smoke": "npm run build:packages && tsx scripts/auth-smoke.ts",
+    "eval": "npm run build:packages && tsx scripts/eval-run.ts",
+    "ingest": "npm run build:packages && tsx scripts/ingest.ts",
+    "search:smoke": "npm run build:packages && tsx scripts/search-smoke.ts",
+    "test": "npm run test --workspace @ska/ingestion --workspace @ska/retrieval",
+    "phase1": "npm run db:migrate && npm run ingest && npm run search:smoke && npm test",
+    "setup:docker": "bash scripts/setup-docker-and-phase1.sh",
+    "docs:diagrams": "npx -y @mermaid-js/mermaid-cli@11.4.0 -p docs/puppeteer-config.json -i docs/diagrams/architecture.mmd -o docs/architecture.png -b white && npx -y @mermaid-js/mermaid-cli@11.4.0 -p docs/puppeteer-config.json -i docs/diagrams/langgraph.mmd -o docs/langgraph-workflow.png -b white"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

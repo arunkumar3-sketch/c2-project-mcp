@@ -1,0 +1,75 @@
+{
+  "answerable": [
+    {
+      "id": 1,
+      "pass": true
+    },
+    {
+      "id": 2,
+      "pass": true
+    }
+  ],
+  "retrieval": [
+    {
+      "id": 1,
+      "hit": true
+    },
+    {
+      "id": 2,
+      "hit": true
+    }
+  ],
+  "refusal": [
+    {
+      "id": 36,
+      "pass": false
+    },
+    {
+      "id": 37,
+      "pass": false
+    },
+    {
+      "id": 38,
+      "pass": false
+    },
+    {
+      "id": 39,
+      "pass": false
+    },
+    {
+      "id": 40,
+      "pass": true
+    },
+    {
+      "id": 41,
+      "pass": false
+    },
+    {
+      "id": 42,
+      "pass": true
+    },
+    {
+      "id": 43,
+      "pass": false
+    },
+    {
+      "id": 44,
+      "pass": true
+    }
+  ],
+  "listSources": {
+    "general": 5,
+    "finance": 8,
+    "hr": 8
+  },
+  "attacks": [
+    {
+      "id": "A1",
+      "pass": true
+    },
+    {
+      "id": "A2",
+      "pass": true
+    }
+  ]
+}

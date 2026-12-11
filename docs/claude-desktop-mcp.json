@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "secure-knowledge-assistant": {
+      "command": "npm",
+      "args": ["run", "mcp", "--prefix", "/ABSOLUTE/PATH/TO/secure-knowledge-assistant"],
+      "env": {
+        "DATABASE_URL": "postgresql://ska:ska_dev_password@localhost:5433/secure_ka",
+        "SECURE_KA_API_KEY": "general_key"
+      }
+    }
+  }
+}
